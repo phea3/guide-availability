@@ -32,7 +32,6 @@ export default function Register() {
   // Apple native authentication
   const { startAppleAuthenticationFlow } = useSignInWithApple();
 
-  const [fullName, setFullName] = useState("");
   const [role, setRole] = useState<"Guide" | "Agency">("Guide");
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState("");
