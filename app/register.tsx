@@ -1,16 +1,19 @@
-import BackHomeDefault from "@/components/back-home";
+import AppBackgroundImage from "@/components/app-background-image";
 import { useRegister } from "@/hook/use-register";
 import { useAuth } from "@clerk/expo";
 import { useSignInWithApple } from "@clerk/expo/apple";
 import { useSignInWithGoogle } from "@clerk/expo/google";
 import { useHostedAuth } from "@clerk/expo/hosted-auth";
+import { AntDesign, Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -231,103 +234,141 @@ export default function Register() {
   }
 
   return (
-    <KeyboardAvoidingView
+    <AppBackgroundImage
+      source={require("../assets/images/auth-background.png")}
+      resizeMode="cover"
       className="flex-1"
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <View className="flex-1 justify-center bg-gray-100 p-6">
-        <BackHomeDefault />
+      {/* Background overlay */}
+      <View className="absolute inset-0 bg-white/50" />
 
-        <Text className="mb-6 text-center text-3xl font-bold">
-          Create Account
-        </Text>
-
-        {/* Full Name */}
-        {/* <TextInput
-          // onSubmitEditing={() => Keyboard.dismiss()}
-          placeholder="Full Name"
-          value={fullName}
-          onChangeText={setFullName}
-          autoCapitalize="words"
-          editable={!isPending}
-          className="mb-4 rounded-xl bg-white p-4"
-        /> */}
-
-        {/* Role */}
-        <View className="mb-4 flex-row gap-3">
-          <Pressable
-            onPress={() => setRole("Guide")}
-            disabled={isPending}
-            className={`flex-1 rounded-xl p-4 ${
-              role === "Guide" ? "bg-black" : "bg-white"
-            }`}
-          >
-            <Text
-              className={`text-center font-semibold ${
-                role === "Guide" ? "text-white" : "text-black"
-              }`}
-            >
-              Guide
-            </Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => setRole("Agency")}
-            disabled={isPending}
-            className={`flex-1 rounded-xl p-4 ${
-              role === "Agency" ? "bg-black" : "bg-white"
-            }`}
-          >
-            <Text
-              className={`text-center font-semibold ${
-                role === "Agency" ? "text-white" : "text-black"
-              }`}
-            >
-              Agency
-            </Text>
-          </Pressable>
-        </View>
-
-        {!!error && <Text className="mb-4 text-red-500">{error}</Text>}
-
-        {/* Google */}
-        <Pressable
-          onPress={handleGoogleRegister}
-          disabled={isPending}
-          className={`rounded-xl border border-gray-300 bg-white py-4 ${
-            isPending ? "opacity-50" : ""
-          }`}
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerClassName="flex-grow justify-center px-6 py-10"
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
-          <Text className="text-center font-semibold text-black">
-            Continue with Google
-          </Text>
-        </Pressable>
+          {/* Logo */}
+          <View className="items-center mb-8">
+            <Image
+              source={require("../assets/images/trimmed-image.png")}
+              resizeMode="contain"
+              className="w-48 h-14"
+            />
 
-        <View className="my-5 flex-row items-center">
-          <View className="h-px flex-1 bg-gray-300" />
-
-          <Text className="mx-4 text-gray-500">OR</Text>
-
-          <View className="h-px flex-1 bg-gray-300" />
-        </View>
-
-        {/* Apple */}
-        {Platform.OS === "ios" && (
-          <Pressable
-            onPress={handleAppleRegister}
-            disabled={isPending}
-            className={`rounded-xl bg-black py-4 ${
-              isPending ? "opacity-50" : ""
-            }`}
-          >
-            <Text className="text-center font-semibold text-white">
-              Continue with Apple
+            <Text className="text-gray-500 mt-3 text-sm">
+              Discover. Connect. Explore.
             </Text>
-          </Pressable>
-        )}
+          </View>
 
-        <View nativeID="clerk-captcha" />
-      </View>
-    </KeyboardAvoidingView>
+          {/* Glass Card */}
+          <View className="bg-white/65 border border-white/90 rounded-[28px] p-6">
+            {/* Heading */}
+            <Text className="text-3xl font-extrabold text-gray-900">
+              Create Account
+            </Text>
+
+            <Text className="text-gray-500 mt-2 mb-7">
+              Join our community and start your journey.
+            </Text>
+
+            {/* Role Selection */}
+            <Text className="text-sm font-bold text-gray-700 mb-3">
+              I want to join as
+            </Text>
+
+            <View className="flex-row gap-3 mb-6">
+              {(["Guide", "Agency"] as const).map((item) => {
+                const selected = role === item;
+
+                return (
+                  <Pressable
+                    key={item}
+                    onPress={() => setRole(item)}
+                    disabled={isPending}
+                    className={`flex-1 rounded-2xl p-4 border ${
+                      selected
+                        ? "bg-[#C9A849]/15 border-[#C9A849]"
+                        : "bg-white/60 border-gray-200"
+                    }`}
+                  >
+                    <Text
+                      className={`text-center font-bold ${
+                        selected ? "text-[#A88732]" : "text-gray-600"
+                      }`}
+                    >
+                      {item}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            {/* Error */}
+            {!!error && (
+              <View className="bg-red-50 border border-red-100 rounded-xl p-3 mb-4">
+                <Text className="text-red-500 text-sm">{error}</Text>
+              </View>
+            )}
+
+            {/* Google */}
+            <Pressable
+              onPress={handleGoogleRegister}
+              disabled={isPending}
+              className={`bg-white border border-gray-200 rounded-2xl py-4 flex-row items-center justify-center ${
+                isPending ? "opacity-50" : ""
+              }`}
+            >
+              <AntDesign name="google" size={20} color="#DB4437" />
+              <Text className="text-gray-800 font-semibold ml-2">
+                Continue with Google
+              </Text>
+            </Pressable>
+
+            {/* Divider */}
+            <View className="flex-row items-center my-6">
+              <View className="flex-1 h-px bg-gray-200" />
+              <Text className="mx-4 text-xs font-semibold text-gray-400">
+                OR CONTINUE WITH
+              </Text>
+              <View className="flex-1 h-px bg-gray-200" />
+            </View>
+
+            {/* Apple */}
+            {Platform.OS === "ios" && (
+              <Pressable
+                onPress={handleAppleRegister}
+                disabled={isPending}
+                className={`bg-black rounded-2xl py-4 flex-row items-center justify-center ${
+                  isPending ? "opacity-50" : ""
+                }`}
+              >
+                <Ionicons name="logo-apple" size={22} color="white" />
+                <Text className="text-white font-semibold ml-2">
+                  Continue with Apple
+                </Text>
+              </Pressable>
+            )}
+
+            {/* Loading */}
+            {isPending && (
+              <Text className="text-center text-gray-500 text-xs mt-4">
+                Please wait...
+              </Text>
+            )}
+
+            <View nativeID="clerk-captcha" />
+          </View>
+
+          {/* Footer */}
+          <Text className="text-center text-gray-400 text-xs mt-7">
+            By continuing, you agree to our Terms of Service and Privacy Policy.
+          </Text>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </AppBackgroundImage>
   );
 }

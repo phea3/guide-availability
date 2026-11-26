@@ -1,36 +1,33 @@
+import AppBackgroundImage from "@/components/app-background-image";
+import { GlassBubbles } from "@/components/app-bubble-card";
 import AuthenticationModal from "@/components/authentication";
 import { useGetGuide } from "@/hook/use-all-guide";
 import useCheckUserNotCompletedProfile from "@/hook/use-check-user-not-completed-profile";
 import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
-import {
-  FlatList,
-  Image,
-  ImageBackground,
-  Pressable,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, Image, Pressable, Text, View } from "react-native";
 
 export default function Guides() {
   useCheckUserNotCompletedProfile();
-  const { data: guides } = useGetGuide();
+  const { data: guides, refetch, isRefetching } = useGetGuide();
 
   if (!guides) return null;
   return (
     <>
-      <ImageBackground
+      <AppBackgroundImage
         source={require("../../assets/images/pattern-background.png")}
         resizeMode="cover"
-        className="flex-1 border-t border-gray-200"
+        className="flex-1 "
       >
-        <View className="absolute inset-0 bg-white/95" />
+        <View className="absolute inset-0 bg-white/90" />
 
         <FlatList
           data={guides}
           keyExtractor={(item) => item.id}
           contentContainerStyle={{ paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
+          refreshing={isRefetching}
+          onRefresh={refetch}
           ListHeaderComponent={
             <View className="px-5 pb-5 pt-8">
               <Text className="text-3xl font-bold text-gray-900">Guides</Text>
@@ -48,7 +45,7 @@ export default function Guides() {
               </View>
             </View>
           }
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <Link
               href={{
                 pathname: "/guides/[id]",
@@ -57,12 +54,11 @@ export default function Guides() {
               asChild
             >
               <Pressable
-                className="mx-4 mb-3 flex-row items-center rounded-2xl border border-stone-200 bg-gray-50 p-4"
+                className="mx-4 mb-3 flex-row items-center rounded-2xl bg-white/70 border border-white/90 p-4"
                 accessibilityRole="button"
                 accessibilityLabel={`View guide ${item.fullName || item.username || ""}`}
               >
-                {/* Profile image */}
-                {/* {item.imageUrl ? ( */}
+                <GlassBubbles />
                 <Image
                   source={
                     item.imageUrl
@@ -72,13 +68,7 @@ export default function Guides() {
                   className="h-16 w-16 rounded-full bg-stone-100"
                   resizeMode="cover"
                 />
-                {/* ) : (
-                  <View className="h-16 w-16 items-center justify-center rounded-full bg-[#c9a849]/15">
-                    <Ionicons name="person" size={30} color="#7e5f03" />
-                  </View>
-                )} */}
 
-                {/* Guide information */}
                 <View className="ml-4 flex-1 justify-center">
                   <Text
                     className="text-base font-bold text-gray-900"
@@ -105,7 +95,6 @@ export default function Guides() {
                   ) : null}
                 </View>
 
-                {/* Navigation indicator */}
                 <View className="ml-2 h-9 w-9 items-center justify-center rounded-full bg-stone-50">
                   <Ionicons name="chevron-forward" size={18} color="#7e5f03" />
                 </View>
@@ -128,7 +117,7 @@ export default function Guides() {
             </View>
           }
         />
-      </ImageBackground>
+      </AppBackgroundImage>
 
       <AuthenticationModal />
     </>

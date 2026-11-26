@@ -17,7 +17,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  ImageBackground,
   Linking,
   Modal,
   Pressable,
@@ -31,6 +30,8 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import AppBackgroundImage from "./app-background-image";
+import { GlassBubbles } from "./app-bubble-card";
 
 type AvailableDayItemProps = {
   data?: (AvailableDayType & { availableTimes?: AvailableTimeType[] })[];
@@ -150,7 +151,7 @@ export default function GlassCalendar({
   return (
     <>
       <View className="mx-4 mt-5 overflow-hidden rounded-[28px] border border-white/60 bg-white">
-        <ImageBackground
+        <AppBackgroundImage
           source={require("../assets/images/calendar-image.jpg")}
           resizeMode="cover"
           imageStyle={{ opacity: 0.12 }}
@@ -217,6 +218,8 @@ export default function GlassCalendar({
             {/* Calendar */}
             <Animated.View style={animatedStyle}>
               <View className="mx-3 mb-3 overflow-hidden rounded-3xl border border-white/70 bg-white/90 p-2">
+                <GlassBubbles />
+
                 {!loaded ? (
                   <View className="h-[330px] items-center justify-center">
                     <ActivityIndicator size="large" color="#c9a849" />
@@ -282,19 +285,18 @@ export default function GlassCalendar({
               <Text className="text-[11px] text-gray-400">View only</Text>
             </View>
           </View>
-        </ImageBackground>
+        </AppBackgroundImage>
       </View>
 
       <Modal
         visible={selectedDate !== null}
         transparent
-        animationType="slide"
+        animationType="fade"
         onRequestClose={() => setSelectedDate(null)}
         statusBarTranslucent
       >
         <View className="flex-1 justify-end bg-black/40">
           <Pressable className="flex-1" onPress={() => setSelectedDate(null)} />
-
           <View className="max-h-[75%] overflow-hidden rounded-t-[32px] bg-white">
             {/* Header */}
             <View className="flex-row items-center justify-between border-b border-gray-100 px-6 pb-5 pt-4">

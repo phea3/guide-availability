@@ -20,7 +20,7 @@ export default function BackButton({
   return (
     <View
       className="relative mx-4 mt-3 flex-row items-center justify-between rounded-2xl px-3 py-3"
-      style={{ backgroundColor: color ?? "#fbbf24", minHeight: 56 }}
+      style={{ backgroundColor: color ?? null, minHeight: 56 }}
     >
       {/* Back button */}
       <TouchableOpacity
@@ -28,15 +28,15 @@ export default function BackButton({
         accessibilityRole="button"
         accessibilityLabel="Go back"
         activeOpacity={0.7}
-        className="h-10 w-10 items-center justify-center rounded-full border border-white/60"
+        className="h-10 w-10 items-center justify-center rounded-full bg-white"
       >
-        <Ionicons name="chevron-back" size={22} color="white" />
+        <Ionicons name="chevron-back" size={22} color="black" />
       </TouchableOpacity>
 
       {/* Center title */}
       <View className="absolute left-14 right-14 items-center">
         <Text
-          className="text-base font-bold text-white"
+          className="text-base font-bold"
           numberOfLines={1}
           ellipsizeMode="tail"
         >

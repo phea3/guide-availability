@@ -1,5 +1,6 @@
+import AppBackgroundImage from "@/components/app-background-image";
 import { Link } from "expo-router";
-import { FlatList, ImageBackground, Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 
 const cities = [
   {
@@ -22,7 +23,7 @@ const cities = [
 
 export default function Cities() {
   return (
-    <ImageBackground
+    <AppBackgroundImage
       source={require("../../assets/images/pattern-background.png")}
       resizeMode="cover"
       className="flex-1 justify-center align-middle "
@@ -61,6 +62,6 @@ export default function Cities() {
           </Link>
         )}
       />
-    </ImageBackground>
+    </AppBackgroundImage>
   );
 }

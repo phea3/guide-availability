@@ -1,4 +1,5 @@
 import BackButton from "@/app/_components/back-button";
+import AppBackgroundImage from "@/components/app-background-image";
 import AuthenticationModal from "@/components/authentication";
 import ConfirmAlert from "@/components/confirm-alert";
 import GlassCalendar from "@/components/glass-calendar";
@@ -16,7 +17,7 @@ import { AvailableDraftDayType } from "@/types/availability";
 import { useAuth } from "@clerk/expo";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { FlatList, ImageBackground, Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import Toast from "react-native-toast-message";
 import AvailableDayItem from "./available-day-item";
 import SetupForm from "./setup-form";
@@ -44,7 +45,12 @@ export default function MainGuideDetail() {
   const [selectedDeleteId, setSelectedDeleteId] = useState<string | null>(null);
 
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
-  const { data: guide, isPending } = useGetGuideById(id || "");
+  const {
+    data: guide,
+    isPending,
+    refetch,
+    isRefetching,
+  } = useGetGuideById(id || "");
 
   if (isPending) {
     return <LoadingScreen />;
@@ -165,7 +171,7 @@ export default function MainGuideDetail() {
 
   return (
     <>
-      <ImageBackground
+      <AppBackgroundImage
         source={require("../../../assets/images/pattern-background.png")}
         resizeMode="cover"
         className="flex-1"
@@ -175,6 +181,8 @@ export default function MainGuideDetail() {
         <FlatList
           data={isProfileOwner ? availableDays : []}
           keyExtractor={(item) => item.id}
+          refreshing={isRefetching}
+          onRefresh={refetch}
           renderItem={({ item }) => (
             <AvailableDayItem
               key={item.id}
@@ -231,7 +239,7 @@ export default function MainGuideDetail() {
         />
 
         <AuthenticationModal />
-      </ImageBackground>
+      </AppBackgroundImage>
 
       <ConfirmAlert
         visible={confirmDelete}
