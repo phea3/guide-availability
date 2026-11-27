@@ -163,7 +163,7 @@ export default function GlassTabBar() {
                   </View>
 
                   <Text
-                    className={`mt-1 text-[10px] ${
+                    className={`mt-3 text-[10px] ${
                       isActive
                         ? "font-bold text-[#A88935]"
                         : "font-medium text-gray-500"

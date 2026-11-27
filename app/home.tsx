@@ -1,5 +1,6 @@
 import AppBackgroundImage from "@/components/app-background-image";
 import { GlassBubbles } from "@/components/app-bubble-card";
+import DestinationView from "@/components/destination-view";
 import { useGetGuide } from "@/hook/use-all-guide";
 import useCheckUserNotCompletedProfile from "@/hook/use-check-user-not-completed-profile";
 import { Link } from "expo-router";
@@ -13,7 +14,6 @@ import {
   Text,
   View,
 } from "react-native";
-import TopGuide from "./_components/top-guide";
 
 const heroSlides = [
   {
@@ -77,7 +77,7 @@ export default function Home() {
           source={require("../assets/images/trimmed-image.png")}
           className="w-1/3 h-8 mt-4 object-contain left-6"
         />
-        <AppBackgroundImage
+        {/* <AppBackgroundImage
           source={slide.photo}
           className="h-56 justify-end items-start p-2 m-6 rounded-2xl overflow-hidden"
         >
@@ -86,7 +86,7 @@ export default function Home() {
               {slide.title}
             </Text>
           </View>
-        </AppBackgroundImage>
+        </AppBackgroundImage> */}
 
         <Text className="text-2xl font-bold text-black px-6 mt-8 mb-4">
           Recently Guides
@@ -130,10 +130,13 @@ export default function Home() {
           />
         </View>
 
-        <Text className="text-2xl font-bold text-black px-6 mt-8 mb-4">
-          Top Guides
-        </Text>
-        <TopGuide />
+        {/* <Text className="text-2xl font-bold text-black px-6 mt-8 mb-4">
+          Destinations
+        </Text> */}
+        {/* <TopGuide /> */}
+        <View className="mt-4">
+          <DestinationView />
+        </View>
       </ScrollView>
     </AppBackgroundImage>
   );

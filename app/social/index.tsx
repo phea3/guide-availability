@@ -21,6 +21,7 @@ export default function Guides() {
   const { data: user, refetch, isRefetching } = useAllFriend(userId || "");
 
   if (!user) return null;
+
   return (
     <>
       <AppBackgroundImage
